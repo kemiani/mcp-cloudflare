@@ -1,0 +1,56 @@
+{
+  "name": "laburen-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-04-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  // ============================================================
+  // D1 DATABASE - Tu base de datos de productos
+  // ============================================================
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "laburen-products-db",
+      "database_id": "f0e80505-e662-444d-a2e5-588279817560"
+    }
+  ],
+  // ============================================================
+  // DURABLE OBJECTS - Gestión de sesiones MCP
+  // ============================================================
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LABUREN_MCP",
+        "class_name": "LaburenProductsMCP"
+      }
+    ]
+  },
+  // ============================================================
+  // MIGRACIONES - Requeridas para Durable Objects
+  // ============================================================
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "LaburenMCP"
+      ]
+    },
+    {
+      "tag": "v2",
+      "renamed_classes": [
+        {
+          "from": "LaburenMCP",
+          "to": "LaburenProductsMCP"
+        }
+      ]
+    }
+  ],
+  // ============================================================
+  // OBSERVABILIDAD - Métricas y logs
+  // ============================================================
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  }
+}
